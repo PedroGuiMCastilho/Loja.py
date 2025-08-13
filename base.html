@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Queima Asfalto Auto Parts{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" class="logo">
+        <nav>
+            <a href="{{ url_for('index') }}">Início</a>
+            <a href="{{ url_for('lista_produtos') }}">Produtos</a>
+            <a href="{{ url_for('sobre') }}">Sobre a Loja</a>
+            <a href="{{ url_for('contato') }}">Contato</a>
+            <a href="{{ url_for('carrinho') }}">Carrinho</a>
+        </nav>
+        <form method="get" action="{{ url_for('lista_produtos') }}">
+            <input type="text" name="busca" placeholder="Buscar produto">
+            <button type="submit">Buscar</button>
+        </form>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2025 Queima Asfalto Auto Parts - Todos os direitos reservados</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Início - Queima Asfalto{% endblock %}
+{% block content %}
+<section class="banner">
+    <img src="{{ url_for('static', filename='banner.png') }}" alt="Banner da loja">
+</section>
+
+<h1>Bem-vindo à Queima Asfalto Auto Parts</h1>
+<p>As melhores peças de performance e estilo para o seu carro, tudo em um só lugar!</p>
+<a href="{{ url_for('lista_produtos') }}" class="botao">Ver Produtos</a>
+{% endblock %}

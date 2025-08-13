@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Carrinho - Queima Asfalto{% endblock %}
+{% block content %}
+<h1>Seu Carrinho</h1>
+{% if carrinho %}
+    <ul>
+        {% for produto in carrinho %}
+        <li>
+            {{ produto.nome }} - R$ {{ produto.preco }}
+            <a href="{{ url_for('remover_carrinho', id=produto.id) }}">Remover</a>
+        </li>
+        {% endfor %}
+    </ul>
+    <p><strong>Total:</strong> R$ {{ carrinho|sum(attribute='preco') }}</p>
+{% else %}
+    <p>Seu carrinho está vazio.</p>
+{% endif %}
+{% endblock %}

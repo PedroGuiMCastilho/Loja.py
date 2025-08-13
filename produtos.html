@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Produtos - Queima Asfalto{% endblock %}
+{% block content %}
+<h1>Nossos Produtos</h1>
+<div class="grid-produtos">
+    {% for produto in produtos %}
+    <div class="produto">
+        <img src="{{ url_for('static', filename=produto.imagem) }}" alt="{{ produto.nome }}">
+        <h3>{{ produto.nome }}</h3>
+        <p>R$ {{ produto.preco }}</p>
+        <a href="{{ url_for('add_carrinho', id=produto.id) }}" class="botao">Adicionar ao Carrinho</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
